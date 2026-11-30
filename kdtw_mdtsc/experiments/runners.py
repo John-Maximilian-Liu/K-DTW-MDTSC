@@ -101,6 +101,15 @@ def build_estimator(method: str, n_clusters: int, seed: int, **kwargs) -> Any:
             max_iter=max_iter,
             init_indices=init_indices,
         )
+    if method == "dtw_kmedoids_independent":
+        return DTWKMedoids(
+            n_clusters=n_clusters,
+            formulation="independent",
+            window=window,
+            random_state=seed,
+            max_iter=max_iter,
+            init_indices=init_indices,
+        )
     if method == "kshape_concat":
         return KShapeClusterer(
             n_clusters=n_clusters,
@@ -121,6 +130,7 @@ METHOD_LABELS = {
     "k_dtw_independent_dba": "Independent-channel DTW + DBA",
     "k_dtw_flattened_dba": "Flattened DTW + DBA",
     "dtw_kmedoids_shared": "Shared MDTW k-medoids",
+    "dtw_kmedoids_independent": "Independent-channel DTW k-medoids",
     "kshape_concat": "k-Shape (channel-concat)",
 }
 

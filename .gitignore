@@ -16,5 +16,11 @@ venv/
 aeon_tools/
 .cache/
 *.log
+# Large local archives / regenerable caches (checksums + fetch scripts are tracked)
+data/mufasa/uea_downsampled_clustering.zip
+data/mufasa/downsampled_clustering/
+data/mufasa/distance_cache/
+# Upstream clone obtained via scripts/fetch_mufasa_code.sh (pin tracked)
+third_party/MUFASA/
 # Keep generated experiment artifacts under results/ in git for reproducibility snapshots.
 

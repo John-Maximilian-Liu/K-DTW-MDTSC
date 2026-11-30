@@ -1,0 +1,457 @@
+{
+  "archive_root": "/workspace/data/mufasa/downsampled_clustering/z_norm_mul_data_concat_downsampled_V2",
+  "zip_sha256": "ecd9426b37edf15bfed24a573a6697d14e53c05a756aadce57e198d5f1386848",
+  "n_datasets": 30,
+  "datasets": [
+    {
+      "name": "ArticularyWordRecognition",
+      "shape": [
+        575,
+        144,
+        9
+      ],
+      "K": 25,
+      "y_min": 0,
+      "y_max": 24,
+      "sha16": "7cc3177cecb14b2b",
+      "nbytes": 5961600,
+      "X_mean": 5.339558937542353e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "AtrialFibrillation",
+      "shape": [
+        30,
+        500,
+        2
+      ],
+      "K": 3,
+      "y_min": 0,
+      "y_max": 2,
+      "sha16": "4f56c5513a911597",
+      "nbytes": 240000,
+      "X_mean": 1.0658141036401503e-17,
+      "X_std": 1.0
+    },
+    {
+      "name": "BasicMotions",
+      "shape": [
+        80,
+        100,
+        6
+      ],
+      "K": 4,
+      "y_min": 0,
+      "y_max": 3,
+      "sha16": "9063d55ab37d3720",
+      "nbytes": 384000,
+      "X_mean": 4.191091917959966e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "CharacterTrajectories",
+      "shape": [
+        975,
+        182,
+        3
+      ],
+      "K": 20,
+      "y_min": 0,
+      "y_max": 19,
+      "sha16": "fe94dbacb5d5af0e",
+      "nbytes": 4258800,
+      "X_mean": -1.0677828282296988e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "Cricket",
+      "shape": [
+        180,
+        500,
+        6
+      ],
+      "K": 12,
+      "y_min": 0,
+      "y_max": 11,
+      "sha16": "23f59768cbf889e5",
+      "nbytes": 4320000,
+      "X_mean": -2.5263741715914674e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "DuckDuckGeese",
+      "shape": [
+        100,
+        270,
+        15
+      ],
+      "K": 5,
+      "y_min": 0,
+      "y_max": 4,
+      "sha16": "734fa74b687143d9",
+      "nbytes": 3240000,
+      "X_mean": -5.614164825758816e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "ERing",
+      "shape": [
+        300,
+        65,
+        4
+      ],
+      "K": 6,
+      "y_min": 0,
+      "y_max": 5,
+      "sha16": "a9bb42e4f3e90edb",
+      "nbytes": 624000,
+      "X_mean": 8.198570028001156e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "EigenWorms",
+      "shape": [
+        259,
+        500,
+        6
+      ],
+      "K": 5,
+      "y_min": 0,
+      "y_max": 4,
+      "sha16": "e8ca2a827c2cbcab",
+      "nbytes": 6216000,
+      "X_mean": -1.2756848344727667e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "Epilepsy",
+      "shape": [
+        275,
+        206,
+        3
+      ],
+      "K": 4,
+      "y_min": 0,
+      "y_max": 3,
+      "sha16": "1a72ab76c3147e1d",
+      "nbytes": 1359600,
+      "X_mean": -4.5153642519618015e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "EthanolConcentration",
+      "shape": [
+        524,
+        500,
+        3
+      ],
+      "K": 4,
+      "y_min": 0,
+      "y_max": 3,
+      "sha16": "f3df506b3329e1ae",
+      "nbytes": 6288000,
+      "X_mean": 2.7481551103189626e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "FaceDetection",
+      "shape": [
+        1000,
+        62,
+        15
+      ],
+      "K": 2,
+      "y_min": 0,
+      "y_max": 1,
+      "sha16": "b9fdfc44ef0c0658",
+      "nbytes": 7440000,
+      "X_mean": -3.285305122331646e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "FingerMovements",
+      "shape": [
+        416,
+        50,
+        15
+      ],
+      "K": 2,
+      "y_min": 0,
+      "y_max": 1,
+      "sha16": "04cc7efb35134aa1",
+      "nbytes": 2496000,
+      "X_mean": -1.1842378929335003e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "HandMovementDirection",
+      "shape": [
+        234,
+        400,
+        10
+      ],
+      "K": 4,
+      "y_min": 0,
+      "y_max": 3,
+      "sha16": "95b8f9930bd67ba4",
+      "nbytes": 7488000,
+      "X_mean": -1.8219044506669235e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "Handwriting",
+      "shape": [
+        639,
+        152,
+        3
+      ],
+      "K": 26,
+      "y_min": 0,
+      "y_max": 25,
+      "sha16": "ab9672772e86c9c6",
+      "nbytes": 2331072,
+      "X_mean": 3.38343232939056e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "Heartbeat",
+      "shape": [
+        409,
+        405,
+        15
+      ],
+      "K": 2,
+      "y_min": 0,
+      "y_max": 1,
+      "sha16": "0de7e764069c9ec2",
+      "nbytes": 19877400,
+      "X_mean": -8.922266838003008e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "InsectWingbeat",
+      "shape": [
+        1000,
+        22,
+        15
+      ],
+      "K": 10,
+      "y_min": 0,
+      "y_max": 9,
+      "sha16": "547bbba2b4032fc6",
+      "nbytes": 2640000,
+      "X_mean": 2.0185873175002846e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "JapaneseVowels",
+      "shape": [
+        640,
+        29,
+        12
+      ],
+      "K": 9,
+      "y_min": 0,
+      "y_max": 8,
+      "sha16": "d12c7ca6dad81138",
+      "nbytes": 1781760,
+      "X_mean": 1.6430024646033208e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "LSST",
+      "shape": [
+        985,
+        36,
+        6
+      ],
+      "K": 14,
+      "y_min": 0,
+      "y_max": 13,
+      "sha16": "6a14ffa57ec949e8",
+      "nbytes": 1702080,
+      "X_mean": 2.8386977128975614e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "Libras",
+      "shape": [
+        360,
+        45,
+        2
+      ],
+      "K": 15,
+      "y_min": 0,
+      "y_max": 14,
+      "sha16": "768f2b89c712d08f",
+      "nbytes": 259200,
+      "X_mean": 5.444204757791508e-17,
+      "X_std": 1.0
+    },
+    {
+      "name": "MotorImagery",
+      "shape": [
+        378,
+        500,
+        15
+      ],
+      "K": 2,
+      "y_min": 0,
+      "y_max": 1,
+      "sha16": "68181287abf32f82",
+      "nbytes": 22680000,
+      "X_mean": 4.812141279221843e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "NATOPS",
+      "shape": [
+        360,
+        51,
+        15
+      ],
+      "K": 6,
+      "y_min": 0,
+      "y_max": 5,
+      "sha16": "b29775c489d62488",
+      "nbytes": 2203200,
+      "X_mean": -1.8215075215927043e-17,
+      "X_std": 1.0
+    },
+    {
+      "name": "PEMS-SF",
+      "shape": [
+        440,
+        144,
+        15
+      ],
+      "K": 7,
+      "y_min": 0,
+      "y_max": 6,
+      "sha16": "c25d57dd1c4794c4",
+      "nbytes": 7603200,
+      "X_mean": -3.2895497025930565e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "PenDigits",
+      "shape": [
+        993,
+        8,
+        2
+      ],
+      "K": 10,
+      "y_min": 0,
+      "y_max": 9,
+      "sha16": "1e4eb9df449aa47c",
+      "nbytes": 127104,
+      "X_mean": 2.515611082987515e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "PhonemeSpectra",
+      "shape": [
+        936,
+        217,
+        11
+      ],
+      "K": 39,
+      "y_min": 0,
+      "y_max": 38,
+      "sha16": "2c7b4293ac2e7615",
+      "nbytes": 17873856,
+      "X_mean": 9.413554625705372e-19,
+      "X_std": 0.998396149729591
+    },
+    {
+      "name": "RacketSports",
+      "shape": [
+        303,
+        30,
+        6
+      ],
+      "K": 4,
+      "y_min": 0,
+      "y_max": 3,
+      "sha16": "dd34a2d3ff8a4c94",
+      "nbytes": 436320,
+      "X_mean": 8.468147749249452e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "SelfRegulationSCP1",
+      "shape": [
+        561,
+        500,
+        6
+      ],
+      "K": 2,
+      "y_min": 0,
+      "y_max": 1,
+      "sha16": "eb04c09ea84fc1f1",
+      "nbytes": 13464000,
+      "X_mean": 1.1280868627159761e-17,
+      "X_std": 1.0
+    },
+    {
+      "name": "SelfRegulationSCP2",
+      "shape": [
+        380,
+        500,
+        7
+      ],
+      "K": 2,
+      "y_min": 0,
+      "y_max": 1,
+      "sha16": "e032662e74b5da66",
+      "nbytes": 10640000,
+      "X_mean": -3.8465471409569333e-19,
+      "X_std": 1.0
+    },
+    {
+      "name": "SpokenArabicDigits",
+      "shape": [
+        998,
+        93,
+        13
+      ],
+      "K": 10,
+      "y_min": 0,
+      "y_max": 9,
+      "sha16": "d34eeacbaf2ba70c",
+      "nbytes": 9652656,
+      "X_mean": 5.24700001792045e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "StandWalkJump",
+      "shape": [
+        27,
+        500,
+        4
+      ],
+      "K": 3,
+      "y_min": 0,
+      "y_max": 2,
+      "sha16": "027f54b81700186a",
+      "nbytes": 432000,
+      "X_mean": 2.631639762074445e-18,
+      "X_std": 1.0
+    },
+    {
+      "name": "UWaveGestureLibrary",
+      "shape": [
+        440,
+        315,
+        3
+      ],
+      "K": 8,
+      "y_min": 0,
+      "y_max": 7,
+      "sha16": "4abf80175e407123",
+      "nbytes": 3326400,
+      "X_mean": -6.835427953440118e-20,
+      "X_std": 1.0
+    }
+  ]
+}

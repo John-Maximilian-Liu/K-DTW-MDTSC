@@ -1,0 +1,146 @@
+# Frozen experimental protocol — Electronics manuscript
+# FREEZE TIMESTAMP (UTC): 2026-11-30T07:45:00Z
+# STARTING_COMMIT: f750c9af74bd656ac5c9acd3e6c68dc0607bc15d
+# IMPORTANT: This file was written BEFORE scoring the additional-24 datasets.
+# Do not amend precision, window, seeds, or data resolution after inspecting new ARIs
+# without recording an amendment with reason and time.
+
+protocol_id: uea30_electronics_v1
+created_utc: "2026-11-30T07:45:00Z"
+code_snapshot_commit: f750c9af74bd656ac5c9acd3e6c68dc0607bc15d
+mufasa_upstream_commit: 9c05d415efee81fca1a87c1e91623db613ea2ecc
+mufasa_repo: https://github.com/thedatumorg/MUFASA
+mufasa_paper_doi: "10.1145/3802090"
+
+primary_question: >
+  Under the same medoid solver, how much does a shared multivariate DTW path
+  change clustering agreement relative to independently warped channels?
+
+primary_estimand: >
+  Equal-dataset-weighted mean of dataset-level
+  ARI(shared_medoid) - ARI(independent_medoid) on the additional-24 UEA datasets
+  under the common-input (MUFASA downsampled clustering archive) protocol.
+  Report exploratory-6 and all-30 as separate descriptive groups.
+
+data:
+  primary_archive: mufasa_downsampled_clustering
+  primary_archive_url: "https://drive.google.com/file/d/1SFdxUlX1RB6DGe9anC9S5sI-eU2z2ows/view?usp=sharing"
+  primary_archive_note: >
+    Author-released downsampled multivariate clustering UEA archive.
+    Already z-normalized per MUFASA README. Use identical files for all methods.
+  exploratory_original_resolution: uea_fullres_merged_train_test_via_aeon
+  exploratory_original_note: >
+    Historical original-resolution UEA-6 tables remain separate; do not mix
+    with downsampled ARI/runtime in the same primary table.
+  exploratory_six:
+    - BasicMotions
+    - RacketSports
+    - Epilepsy
+    - UWaveGestureLibrary
+    - NATOPS
+    - FingerMovements
+  uea30_canonical_order:
+    - ArticularyWordRecognition
+    - AtrialFibrillation
+    - BasicMotions
+    - CharacterTrajectories
+    - Cricket
+    - DuckDuckGeese
+    - Epilepsy
+    - EthanolConcentration
+    - ERing
+    - FingerMovements
+    - HandMovementDirection
+    - Handwriting
+    - Heartbeat
+    - JapaneseVowels
+    - Libras
+    - LSST
+    - MotorImagery
+    - NATOPS
+    - PenDigits
+    - PEMS-SF
+    - PhonemeSpectra
+    - RacketSports
+    - SelfRegulationSCP1
+    - SelfRegulationSCP2
+    - SpokenArabicDigits
+    - StandWalkJump
+    - UWaveGestureLibrary
+    - EigenWorms
+    - FaceDetection
+    - InsectWingbeat
+  merge_train_test: already_merged_in_mufasa_h5_if_so_document
+  additional_znormalize: false  # archive README says already Z-score normalized
+  known_K: n_unique_labels
+  labels_in_fit: false  # only scalar K disclosed
+
+methods:
+  primary_pair:
+    - id: dtw_kmedoids_shared
+      distance: shared_path_mdtw
+      local_cost: "sum_d (x_td - y_sd)^2"
+      solver: pam_lite_kmedoids
+      prototype: medoid
+    - id: dtw_kmedoids_independent
+      distance: independent_channel_dtw
+      aggregation: "sum_d DTW_squared(channel_d)"
+      solver: pam_lite_kmedoids
+      prototype: medoid
+  secondary:
+    - id: k_dtw_mdtsc
+      note: shared MDTW + arithmetic mean
+    - id: shared_mdtw_dba
+      note: shared MDTW + DBA
+    - id: flattened_euclidean_kmeans
+      note: inexpensive reference; axes = channel-concatenated Euclidean
+    - id: mufasa
+      note: official Clustering/MUFASA at pinned commit; native init
+  not_in_primary: flattened_dtw
+
+distance_semantics:
+  shared: "min_pi sum_{(t,s) in pi} ||X_t - Y_s||_2^2"
+  independent: "sum_d min_pi_d sum_{(t,s) in pi_d} (X_td - Y_sd)^2"
+  outer_sqrt_to_medoid_solver: false
+  channel_weights: uniform
+  warping_window: null  # full DTW
+  sakoe_chiba: none
+
+optimization:
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  max_iter: 30
+  dba_inner_iter: 5
+  tol: 1.0e-6
+  shared_init_medoids: true
+  shared_init_prototypes_for_arith_dba: true
+  mufasa_iterations_flag: "itr_1..itr_10 mapped to seeds when supported; else native randomness disclosed"
+
+metrics:
+  primary: ARI
+  secondary: [AMI, runtime_sec, peak_rss_mb]
+  tie_eps: 0.0005
+  dataset_level_bootstrap:
+    n_resamples: 10000
+    seed: 20261130
+
+resources:
+  threads: 1
+  note: Match MUFASA runner OMP/MKL=1 for fair timing where possible
+  distance_matrix_precompute: once_per_dataset_metric_symmetric
+  per_fit_timeout_sec: 900
+  precompute_timeout_sec: 3600
+  memory_soft_cap_mb: 12000
+
+inclusion:
+  primary_pair_requires: both_methods_complete_all_10_seeds
+  missing_cells: mark_explicitly_do_not_impute
+
+synthetic:
+  task_A: lead_defines_class
+  task_B: lead_nuisance_amplitude_class
+  warp_grid: [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
+  n_generated_datasets_target: 30
+  n_generated_datasets_minimum_if_budget: 8
+  pair_methods_on_same_generated_data: true
+
+amendments: []

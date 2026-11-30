@@ -1,0 +1,8 @@
+protocol_id: uea30_electronics_v1
+yaml_sha256: 7f3cef2529dc159bdee36e8f4bff3588bf8dd14b96c63ef3c381d75a04a2a913
+frozen_utc: 2026-11-30T07:40:59Z
+code_snapshot_commit: f750c9af74bd656ac5c9acd3e6c68dc0607bc15d
+mufasa_upstream_commit: 9c05d415efee81fca1a87c1e91623db613ea2ecc
+note: Frozen BEFORE scoring additional-24 datasets on common-input archive.
+archive: z_norm_mul_data_concat_downsampled_V2 (MUFASA clustering downsampled)
+exploratory_six_inspected_historically: yes (original-resolution track separate)
