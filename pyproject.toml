@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kdtw-mdtsc"
+version = "0.1.0"
+description = "Multivariate DTW clustering research: K-MDTSC baselines, shared-path MDTW, DBA, and UEA benchmarks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "pandas>=2.0",
+  "matplotlib>=3.7",
+  "aeon>=0.11",
+  "tslearn>=0.6",
+  "tqdm>=4.66",
+  "PyYAML>=6.0",
+  "psutil>=5.9",
+  "numba>=0.59",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "memory-profiler>=0.61"]
+
+[tool.setuptools.packages.find]
+include = ["kdtw_mdtsc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

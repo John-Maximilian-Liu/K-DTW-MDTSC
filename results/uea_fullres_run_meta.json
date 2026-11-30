@@ -1,0 +1,21 @@
+{
+  "datasets": [
+    "UWaveGestureLibrary",
+    "NATOPS",
+    "FingerMovements"
+  ],
+  "methods": [
+    "k_mdtsc",
+    "k_dtw_shared_dba",
+    "k_dtw_independent_dba",
+    "k_dtw_shared_arithmetic",
+    "dtw_kmedoids_shared"
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "max_iter": 10,
+  "summary": "/workspace/results/uea_fullres_summary.csv",
+  "note": "Full-resolution UEA; do not mix with MUFASA downsampled versions."
+}

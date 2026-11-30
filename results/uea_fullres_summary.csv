@@ -1,0 +1,16 @@
+dataset,dataset_version,method,method_label,ari_mean,ari_std,ami_mean,runtime_mean,n_runs
+FingerMovements,uea_fullres_merged_train_test,dtw_kmedoids_shared,Shared MDTW k-medoids,0.005429488797096325,0.006273763966739065,0.003987239349604644,5.1148001454999985,2
+FingerMovements,uea_fullres_merged_train_test,k_dtw_independent_dba,Independent-channel DTW + DBA,0.0018207353425756484,0.0004468821693642883,0.0013187440188762683,3.3292633284999056,2
+FingerMovements,uea_fullres_merged_train_test,k_dtw_shared_arithmetic,Shared MDTW + arithmetic mean,0.006857980248999017,0.0,0.0049676547949717735,0.34170109449996744,2
+FingerMovements,uea_fullres_merged_train_test,k_dtw_shared_dba,Shared MDTW + DBA (DTW+DBA),0.004499005236825837,0.003348327026234067,0.0032701838903208143,1.4654091000001017,2
+FingerMovements,uea_fullres_merged_train_test,k_mdtsc,K-MDTSC (Euclidean),0.0024619097551088426,0.0004750026366729237,0.0017755961222074724,0.06293145849997472,2
+NATOPS,uea_fullres_merged_train_test,dtw_kmedoids_shared,Shared MDTW k-medoids,0.5127269436703148,0.003126604230522699,0.6556587791128752,3.296170624500064,2
+NATOPS,uea_fullres_merged_train_test,k_dtw_independent_dba,Independent-channel DTW + DBA,0.5167703624682083,0.008094608046911655,0.6011604334905271,4.087991796999972,2
+NATOPS,uea_fullres_merged_train_test,k_dtw_shared_arithmetic,Shared MDTW + arithmetic mean,0.515235165822393,0.03908099261577774,0.6544271049467538,0.6352638695000223,2
+NATOPS,uea_fullres_merged_train_test,k_dtw_shared_dba,Shared MDTW + DBA (DTW+DBA),0.5347249462090304,0.007334184023094528,0.6706786009413963,1.7849670484999933,2
+NATOPS,uea_fullres_merged_train_test,k_mdtsc,K-MDTSC (Euclidean),0.30292879670382367,0.004060915002529753,0.42816624782148954,0.09212645950003662,2
+UWaveGestureLibrary,uea_fullres_merged_train_test,dtw_kmedoids_shared,Shared MDTW k-medoids,0.5732101912795914,0.028829696927429975,0.680584050690527,80.53547714299998,2
+UWaveGestureLibrary,uea_fullres_merged_train_test,k_dtw_independent_dba,Independent-channel DTW + DBA,0.47801159319759007,0.035426668654466226,0.5977457305231004,48.91081962550015,2
+UWaveGestureLibrary,uea_fullres_merged_train_test,k_dtw_shared_arithmetic,Shared MDTW + arithmetic mean,0.6364286455866983,0.06267205626046199,0.7170412097502686,12.455896938000024,2
+UWaveGestureLibrary,uea_fullres_merged_train_test,k_dtw_shared_dba,Shared MDTW + DBA (DTW+DBA),0.6847415977461103,0.059475971181635306,0.7801468849999236,33.619933688999936,2
+UWaveGestureLibrary,uea_fullres_merged_train_test,k_mdtsc,K-MDTSC (Euclidean),0.5222235196622174,0.025613931769883143,0.641204201071593,0.16008802150008705,2

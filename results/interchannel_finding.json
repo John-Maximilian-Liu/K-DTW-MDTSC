@@ -1,0 +1,6 @@
+{
+  "experiment": "interchannel_dependency",
+  "summary_csv": "/workspace/results/interchannel_summary.csv",
+  "figure": "/workspace/results/figures/interchannel_ari.png",
+  "hypothesis": "When inter-channel delay encodes class, shared-path MDTW should outperform independent-channel DTW; when delay is nuisance-only, independent alignment may match or exceed shared-path."
+}
