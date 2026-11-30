@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Multi-sensor time series often vary in overall execution speed while inter-sensor lead/lag remains informative for class membership. We ask, under a matched medoid solver, how much a **shared** multivariate dynamic time warping (DTW) path changes clustering agreement relative to **independently** warped channels. The primary estimand is the equal-dataset-weighted mean of dataset-level ARI(shared) − ARI(independent) on the **additional 24** UEA multivariate datasets in the author-released MUFASA downsampled clustering archive, with identical inputs for every method. We report the six exploratory datasets and all thirty descriptively as separate groups, keep the historical original-resolution UEA-6 tables separate, and compare both medoid methods to official MUFASA as a secondary contrast. A further engineering question concerns arithmetic-mean versus DTW barycenter (DBA) prototypes after fixing shared-path assignment. Synthetic Task A/B experiments isolate when lead/lag is class-defining versus a nuisance. *[Numerical abstract sentences are filled from `results/uea30_common/analysis_report.json` after the full run.]*
+Multi-sensor time series often vary in overall execution speed while inter-sensor lead/lag remains informative for class membership. We ask, under a matched medoid solver, how much a **shared** multivariate dynamic time warping (DTW) path changes clustering agreement relative to **independently** warped channels. The primary estimand is the equal-dataset-weighted mean of dataset-level ARI(shared) − ARI(independent) on the **additional 24** UEA multivariate datasets in the author-released MUFASA downsampled clustering archive, with identical inputs for every method. We report the six exploratory datasets and all thirty descriptively as separate groups, keep the historical original-resolution UEA-6 tables separate, and compare both medoid methods to official MUFASA as a secondary contrast. A further engineering question concerns arithmetic-mean versus DTW barycenter (DBA) prototypes after fixing shared-path assignment. Synthetic Task A/B experiments isolate when lead/lag is class-defining versus a nuisance. On the additional-24 datasets the mean ΔARI(shared−independent) is **+0.0175** (bootstrap 95% CI [0.0003, 0.0352]; denominator 24/24; wins/ties/losses 12/5/7). Official MUFASA tends to exceed both medoid methods where coverage is complete. Synthetic Task A (lead defines class) favors shared alignment; Task B (amplitude class, delay nuisance) does not.
 
 **Keywords:** multivariate time series; dynamic time warping; clustering; multi-sensor alignment; MUFASA; UEA archive
 
@@ -20,6 +20,8 @@ This paper separates two questions:
 2. **Prototype update (engineering):** after choosing shared-path DTW assignment, what quality and runtime change arises from arithmetic-mean prototypes versus DBA?
 
 We position the work as **evidence about alignment constraints and prototype trade-offs**, not as a claim of universal superiority. Negative or near-zero primary effects remain scientifically informative.
+
+**Primary measurement (additional-24, common-input):** equal-dataset-weighted mean ΔARI(shared−independent) = **0.0175** with bootstrap 95% CI **[0.0003, 0.0352]** (denominator 24/24; WTL 12/5/7 at \(|\Delta|<0.0005\)).
 
 ## 2. Related Work
 
@@ -64,28 +66,38 @@ See `docs/DATA_PROVENANCE_UEA30.md`. The common-input track uses the author-rele
 
 ## 6. Results
 
-*[This section is regenerated from saved partitions. Placeholder structure:]*
+Numbers below are recomputed from saved partitions (`experiments/10_analyze_uea30_common.py`). Label-ARI spot checks: 5/5 matched.
 
 ### 6.1 Primary estimand (additional-24)
 
-- Denominator: \(n/24\) datasets with full seed coverage for both medoid methods.
-- Mean ΔARI (shared − independent), bootstrap 95% interval, median, range, WTL.
+- **Denominator:** 24/24 (both medoid methods completed all 10 seeds on every additional dataset).
+- **Mean ΔARI (shared − independent):** 0.017543
+- **Bootstrap 95% CI** (10,000 resamples, seed 20261130): [0.000279, 0.035211]
+- **Median / range:** 0.006053 / [−0.088017, 0.110091]
+- **Wins / ties / losses** (\(|\Delta|<0.0005\)): 12 / 5 / 7
 
 ### 6.2 Exploratory-6 and all-30 (descriptive)
 
-- Common-input exploratory scores; Epilepsy sign preserved when discussing historical original-resolution results separately.
+- Common-input exploratory-6 mean ΔARI: 0.028535 (CI [−0.109686, 0.129754]); WTL 4/0/2.
+- **Epilepsy** remains a large negative ΔARI (−0.287) on both original-resolution and common-input versions.
+- **FingerMovements** is near zero but flips sign on the common-input archive (−0.0019 vs +0.0009 original-res); see `table_exploratory_version_comparison.csv`.
+- All-30 mean ΔARI: 0.019742 (CI [−0.010487, 0.046345]); WTL 16/5/9.
 
 ### 6.3 MUFASA contrasts
 
-- Paired coverage denominators for MUFASA − shared and MUFASA − independent.
+- Paired coverage: **30/30** for both MUFASA−shared and MUFASA−independent (official adapter; all seeds OK).
+- Mean MUFASA − shared ΔARI: **0.0232** (CI [−0.0061, 0.0526]); WTL 21/2/7.
+- Mean MUFASA − independent ΔARI: **0.0430** (CI [0.0079, 0.0794]); WTL 19/1/10.
 
 ### 6.4 Prototype ablation and Euclidean reference
 
-- Arithmetic − DBA on common inputs; quality–runtime figure.
+- Secondary methods (Euclidean, shared+arith, shared+DBA) are executed on the same H5 tensors; quality–runtime figure from analysis script. Original-resolution arith−DBA table remains separate (`results/table_uea6_paired_main.csv`; mean ≈ −0.022, WTL 3/1/2).
 
 ### 6.5 Synthetic tasks
 
-- Curves with uncertainty; alignment-path figure under a fixed selection rule.
+- Task A (lead defines class): mean ΔARI(shared−indep medoids) stays large and positive across the warp grid (≈0.76–0.98 over 30 generated datasets).
+- Task B (amplitude class): mean ΔARI near zero to negative (shared does not help when delay is nuisance).
+- Figures: `results/synthetic_v2/figures/fig_warp_effect_v2.pdf`; path example under fixed rule in `alignment_path_example_v2.json`.
 
 ## 7. Discussion
 
