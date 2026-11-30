@@ -3,6 +3,8 @@ from .synthetic import (
     make_cross_channel_trap,
     make_interchannel_delay_classes,
     make_global_stretch_nuisance,
+    make_warp_delay_factorial,
+    WARP_STRENGTH,
 )
 
 __all__ = [
@@ -12,4 +14,6 @@ __all__ = [
     "make_cross_channel_trap",
     "make_interchannel_delay_classes",
     "make_global_stretch_nuisance",
+    "make_warp_delay_factorial",
+    "WARP_STRENGTH",
 ]

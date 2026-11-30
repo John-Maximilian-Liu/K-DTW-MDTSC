@@ -1,74 +1,51 @@
-# Experimental Findings (Initial Snapshot)
+# Experimental Findings
 
-Generated from the unified results database under `results/`. Times below refer to this agent run (2026-11-30, Asia/Shanghai).
+## Positioning (from ablation)
 
-## Audit (priority 0)
+Under identical shared-path MDTW, **K-DTW-MDTSC** and **shared MDTW+DBA** differ **only** in the prototype-update step (pointwise arithmetic mean vs DBA). Assignment, local cost, window, channel weights, empty-cluster repair, and (in the main table) init indices are shared. See `docs/METHOD.md`.
 
-- Prior repo `k-means-vs.-NMTF` contains **K-means++ vs sklearn NMF** on tabular CSVs — **no DTW / MTS code**.
-- NMTF claim in that repo is implemented as **NMF** (`sklearn.decomposition.NMF`), not a tri-factorization with explicit \(S\).
-- Original **K-MDTSC** (Electronics 2021) uses **Euclidean / Frobenius** distance on synchronous \(T\times D\) series with **arithmetic-mean** centroids — not DTW.
+**Implication:** there is no separate assignment-rule novelty. Dataset-level mean \(\Delta\mathrm{ARI}\) of arithmetic vs DBA is near zero / slightly negative. The distinctive empirical contribution is the **alignment-mechanism study** (shared path vs independent vs Euclidean under controlled common warp × channel delay).
 
-## Priority 1 — Implementation verification
+---
 
-### Cross-channel path audit
+## 1. Frozen UEA-6 paired main table (`uea6_main_table_v1`)
 
-On the bivariate trap (`make_cross_channel_trap`):
+Config: seeds `0..9`, shared init indices per seed, full DTW, uniform channel weights, max_iter=30, dba_inner_iter=5, timeout=900s.  
+Source: `results/table_uea6_paired_main.csv`, `results/runs/uea6_paired_main.jsonl`.
 
-| Distance | Value |
-|---|---|
-| Euclidean (K-MDTSC) | ≈ 3.26 |
-| Flattened DTW | ≈ 0.035 |
-| Independent-channel DTW | ≈ 0.035 |
-| Shared-path MDTW | ≈ 5.33 |
+| Dataset | ARI K-DTW-MDTSC | ±std | ARI MDTW+DBA | ±std | ΔARI (K−DBA) | t_K (s) | t_DBA (s) | DBA/K cost | timeout/err |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| BasicMotions | 0.528 | 0.111 | 0.509 | 0.174 | **+0.019** | 0.21 | 0.44 | 2.1× | 0/0 |
+| RacketSports | 0.466 | 0.015 | 0.548 | 0.106 | **−0.083** | 0.24 | 0.68 | 2.8× | 0/0 |
+| Epilepsy | 0.068 | 0.048 | 0.194 | 0.081 | **−0.125** | 7.55 | 8.99 | 1.2× | 0/0 |
+| UWaveGestureLibrary | 0.666 | 0.052 | 0.617 | 0.082 | **+0.049** | 17.4 | 76.1 | 4.4× | 0/0 |
+| NATOPS | 0.524 | 0.044 | 0.519 | 0.052 | **+0.006** | 1.03 | 2.33 | 2.3× | 0/0 |
+| FingerMovements | 0.005 | 0.002 | 0.004 | 0.002 | **+0.000** | 0.37 | 1.79 | 4.8× | 0/0 |
 
-Flattened DTW reported **`has_cross_channel_violation=true`** with **11 channel-mismatch path cells**.
+Cross-dataset (dataset = unit): mean ΔARI = **−0.022**, median **+0.003**, wins/losses = **4/2**.  
+Seeds measure init stability only — not independent tasks.
 
-**Decision:** keep flattened DTW as a **negative-control / reproducibility baseline**; use **shared-path MDTW** (`\|x_t-y_s\|_2^2` local cost) as the channel-boundary-preserving primary method.
+**Ablation takeaway:** replacing DBA with arithmetic mean does **not** yield a consistent ARI gain; DBA costs ~1.2–4.8× runtime. Report the update-step ΔARI table; do not claim a new objective beyond DTW+DBA.
 
-### Iteration equivalence (fixed init)
+---
 
-On class-dependent inter-channel delay data, under identical init indices:
+## 2. Common warp × channel-delay factorial
 
-- `k_mdtsc`, flattened Euclidean, shared MDTW+arithmetic, shared MDTW+DBA → **ARI = 1.0**
-- independent-channel DTW+DBA and flattened DTW+DBA → **ARI = 0.0**
+Design: all channels share one random monotonic time warp; class label = which sensor leads. Warp levels none/weak/strong (σ = 0 / 0.35 / 1.50). Five independent replicates × 5 init seeds.  
+Source: `results/warp_delay_summary.csv`.
 
-Independent / flattened alignment **destroys** the delay-order signal that shared-path MDTW preserves.
+| Warp | K-MDTSC (Euc) | K-DTW-MDTSC | MDTW+DBA | Independent DTW |
+|---|---:|---:|---:|---:|
+| none | 1.00 | 1.00 | 1.00 | ≈0 |
+| weak | 1.00 | 1.00 | 1.00 | ≈0 |
+| **strong** | **0.15** | **0.61** | **0.66** | ≈0 |
 
-## Priority 4 — Inter-channel dependency stress test (10 seeds)
+- Independent-channel DTW **destroys** class-discriminative lead/lag at every warp level.
+- Strong common warp **breaks Euclidean** (fixed time coordinates).
+- Shared-path MDTW **preserves** lead/lag under strong warp; DBA slightly ahead of arithmetic on mean ARI, at higher cost.
 
-| Scenario | shared_dba mean ARI | independent_dba mean ARI | flattened_dba mean ARI | k_mdtsc mean ARI |
-|---|---|---|---|---|
-| Class-dependent delay | **1.00** | **0.00** | **0.00** | **1.00** |
-| Class-independent delay (amplitude classes + random delay) | high (≈1.0 on most seeds) | high | high | lower / unstable |
+---
 
-**Interpretation:** when inter-channel order is discriminative, shared-path alignment is necessary; independent/flattened DTW can erase that information. When class identity is carried by amplitude and delay is nuisance, independent alignment is competitive.
+## 3. Earlier verification (unchanged)
 
-## Priority 2 — UEA full-resolution subset (Table 2 pipeline)
-
-Mean ARI snapshot (seed counts differ by dataset in this first pass; see JSONL for exact `n_runs`):
-
-| Dataset | k_mdtsc | shared_dba | independent_dba | shared_arith | k-medoids | k-Shape |
-|---|---:|---:|---:|---:|---:|---:|
-| BasicMotions | 0.099 | 0.352 | 0.406 | 0.490 | 0.553 | 0.555 |
-| RacketSports | 0.086 | **0.602** | 0.452 | 0.450 | 0.314 | 0.422 |
-| Epilepsy | 0.038 | 0.198 | 0.347 | 0.047 | 0.174 | **0.490** |
-| UWaveGestureLibrary | 0.522 | **0.685** | 0.478 | 0.636 | 0.573 | — |
-| NATOPS (24 ch) | 0.303 | **0.535** | 0.517 | 0.515 | 0.513 | — |
-| FingerMovements | ≈0.00 | ≈0.00 | ≈0.00 | ≈0.00 | ≈0.00 | — |
-
-Notable patterns:
-
-- **K-MDTSC (Euclidean)** is consistently weaker than DTW methods on five of six datasets.
-- **Shared MDTW+DBA** leads on RacketSports, UWaveGestureLibrary, and NATOPS in this snapshot.
-- **k-Shape (concat)** remains competitive on BasicMotions / Epilepsy but is not uniformly best.
-- **FingerMovements** yields near-chance ARI for all methods here — useful negative result for claims of universal gains.
-- Arithmetic-mean centroids under DTW can help or hurt by dataset — report **DBA vs arithmetic** as an ablation.
-
-Machine-readable: `results/table2_fullres_ari_means.csv`, `results/all_runs.csv`.
-
-## What remains for a full paper table
-
-1. Complete **10 seeds × 6 full-resolution datasets × all methods** (protocol).
-2. Separate **UEA-30 MUFASA-downsampled** table with its own `dataset_version`.
-3. Optional external **MUFASA** binary/baseline once the authors’ release is wired in.
-4. Peak-memory via `resource`/`psutil` under fixed thread caps; timeout accounting.
+Flattened DTW crosses channel boundaries (11 mismatch cells on the trap). See `results/cross_channel_path_audit.json`.
