@@ -1,0 +1,13 @@
+warp_level,method,delta_ari_mean,delta_ari_std
+none,k_dtw_independent_dba,-1.0006374379896186,0.0014253546762281251
+none,k_dtw_mdtsc,0.0,0.0
+none,k_mdtsc,0.0,0.0
+none,shared_mdtw_dba,0.0,0.0
+strong,k_dtw_independent_dba,-0.6552952457973388,0.09987782600098746
+strong,k_dtw_mdtsc,-0.05075587361375398,0.1835385315792242
+strong,k_mdtsc,-0.5106517496360865,0.12860767142084878
+strong,shared_mdtw_dba,0.0,0.0
+weak,k_dtw_independent_dba,-0.998481824461737,0.0021855720362795516
+weak,k_dtw_mdtsc,0.0,0.0
+weak,k_mdtsc,0.0,0.0
+weak,shared_mdtw_dba,0.0,0.0

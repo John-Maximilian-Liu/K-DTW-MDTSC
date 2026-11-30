@@ -112,6 +112,107 @@ def make_interchannel_delay_classes(
     return X_arr, y_arr, meta
 
 
+def _monotonic_time_warp(
+    T: int,
+    rng: np.random.Generator,
+    strength: float,
+) -> np.ndarray:
+    """Random strictly increasing map from [0,T-1] onto itself.
+
+    strength=0 → identity. Larger strength → more irregular cumulative speed.
+    All channels of one sample share this same warp (common temporal distortion).
+    """
+    if strength <= 0:
+        return np.linspace(0, T - 1, T)
+    # Positive increments with controlled variability
+    base = np.ones(T, dtype=float)
+    noise = rng.normal(0.0, strength, size=T)
+    increments = np.exp(noise)  # always > 0
+    # Mild edge dampening so endpoints stay anchored
+    increments[0] = 1.0
+    increments[-1] = 1.0
+    cdf = np.cumsum(increments)
+    cdf = (cdf - cdf[0]) / (cdf[-1] - cdf[0]) * (T - 1)
+    return cdf
+
+
+def apply_common_warp(series: np.ndarray, warp_positions: np.ndarray) -> np.ndarray:
+    """Resample all channels with the same warped time grid."""
+    T, D = series.shape
+    t = np.arange(T, dtype=float)
+    out = np.empty_like(series)
+    for d in range(D):
+        out[:, d] = np.interp(warp_positions, t, series[:, d])
+    return out
+
+
+WARP_STRENGTH = {
+    "none": 0.0,
+    "weak": 0.35,
+    "strong": 1.50,  # large cumulative speed jitter; breaks fixed-index Euclidean
+}
+
+
+def make_warp_delay_factorial(
+    n_per_class: int = 40,
+    T: int = 64,
+    delay: int = 12,
+    warp_level: str = "none",
+    noise: float = 0.05,
+    random_state: int = 0,
+    class_dependent_delay: bool = True,
+) -> tuple[np.ndarray, np.ndarray, dict]:
+    """2D design: common monotonic time warp × class-relevant channel delay.
+
+    Construction for each sample:
+      1. Build bivariate bumps on a canonical timeline with class-dependent
+         (or nuisance) inter-channel delay.
+      2. Apply one random strictly-monotonic time warp shared by BOTH channels.
+      3. Add small iid noise.
+
+    A good method must tolerate common speed changes while preserving who-leads-whom.
+    """
+    if warp_level not in WARP_STRENGTH:
+        raise ValueError(f"warp_level must be one of {list(WARP_STRENGTH)}")
+    strength = WARP_STRENGTH[warp_level]
+    rng = np.random.default_rng(random_state)
+    X, y = [], []
+    for cls in (0, 1):
+        for _ in range(n_per_class):
+            base = np.zeros((T, 2), dtype=float)
+            if class_dependent_delay:
+                if cls == 0:
+                    c0, c1 = 0.30 * (T - 1), 0.30 * (T - 1) + delay
+                else:
+                    c1, c0 = 0.30 * (T - 1), 0.30 * (T - 1) + delay
+            else:
+                sign = rng.choice([-1.0, 1.0])
+                c0 = 0.35 * (T - 1)
+                c1 = 0.35 * (T - 1) + sign * delay
+            c0 = float(np.clip(c0, 2, T - 3))
+            c1 = float(np.clip(c1, 2, T - 3))
+            base[:, 0] = _gaussian_bump(T, c0, width=3.0)
+            base[:, 1] = _gaussian_bump(T, c1, width=3.0)
+            warp = _monotonic_time_warp(T, rng, strength)
+            series = apply_common_warp(base, warp)
+            series += rng.normal(0.0, noise, size=series.shape)
+            X.append(series)
+            y.append(cls)
+    meta = {
+        "design": "common_warp_x_channel_delay",
+        "n_per_class": n_per_class,
+        "T": T,
+        "delay": delay,
+        "warp_level": warp_level,
+        "warp_strength": strength,
+        "noise": noise,
+        "class_dependent_delay": class_dependent_delay,
+        "n_classes": 2,
+        "n_samples": 2 * n_per_class,
+    }
+    return np.asarray(X, dtype=float), np.asarray(y, dtype=int), meta
+
+
 def make_global_stretch_nuisance(
     n_per_class: int = 30,
     T: int = 64,

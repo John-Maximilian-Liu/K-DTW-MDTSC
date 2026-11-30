@@ -1,0 +1,19 @@
+{
+  "config": "uea6_main_table_v1",
+  "unique_difference": "prototype update only (arithmetic vs DBA)",
+  "summary_csv": "/workspace/results/table_uea6_paired_main.csv",
+  "per_dataset_delta_ari_kdtw_minus_dba": {
+    "BasicMotions": 0.01892189177374338,
+    "RacketSports": -0.08268951444386437,
+    "Epilepsy": -0.12548474767306528,
+    "UWaveGestureLibrary": 0.04860710096925299,
+    "NATOPS": 0.005540658386456482,
+    "FingerMovements": 0.0004441562201414624
+  },
+  "cross_dataset_mean_delta_ari": -0.02244340912788922,
+  "cross_dataset_median_delta_ari": 0.002992407303298972,
+  "dataset_wins_kdtw": 4,
+  "dataset_ties": 0,
+  "dataset_losses_kdtw": 2,
+  "note": "Seeds measure init stability within a dataset; do not treat seed-runs as independent clustering tasks across datasets."
+}

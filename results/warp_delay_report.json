@@ -1,0 +1,25 @@
+{
+  "experiment": "warp_delay_factorial",
+  "warp_levels": [
+    "none",
+    "weak",
+    "strong"
+  ],
+  "n_replicates": 5,
+  "seeds_per_replicate": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods": [
+    "k_mdtsc",
+    "k_dtw_mdtsc",
+    "shared_mdtw_dba",
+    "k_dtw_independent_dba"
+  ],
+  "summary_csv": "/workspace/results/warp_delay_summary.csv",
+  "figure": "/workspace/results/figures/warp_delay_factorial_ari.png",
+  "question": "When Euclidean cannot rely on fixed time coordinates (strong common warp), does shared-path MDTW still preserve class-discriminative inter-channel order, and does K-DTW-MDTSC add anything beyond DBA?"
+}
