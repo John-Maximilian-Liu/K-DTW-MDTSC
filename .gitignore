@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+kdtw_mdtsc.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.tavily/
+.DS_Store
+aeon_tools/
+.cache/
+*.log
+# Keep generated experiment artifacts under results/ in git for reproducibility snapshots.
+

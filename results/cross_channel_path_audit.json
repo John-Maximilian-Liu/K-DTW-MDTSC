@@ -1,0 +1,28 @@
+{
+  "experiment": "cross_channel_path_audit",
+  "meta": {
+    "T": 20,
+    "D": 2,
+    "description": "Peaks swapped across channels: flattened DTW can match channel blocks across the concatenation cut; shared-path MDTW cannot pair different time indices' channel identities.",
+    "lag": 8
+  },
+  "distances": {
+    "euclidean_mdtsc": 3.2610807203577425,
+    "flattened_dtw": 0.03499915984055178,
+    "independent_channel_dtw": 0.034999159840551776,
+    "shared_path_mdtw": 5.334831018604594
+  },
+  "flattened_path_audit": {
+    "n_path_cells": 62,
+    "n_channel_mismatch": 11,
+    "n_boundary_adjacency": 0,
+    "n_cut_step_crossings": 2,
+    "has_cross_channel_violation": true,
+    "T": 20,
+    "D": 2
+  },
+  "flattened_has_cross_channel_violation": true,
+  "n_channel_mismatch_pairs": 11,
+  "figure": "/workspace/results/figures/cross_channel_warping_paths.png",
+  "recommendation": "Preserve flattened DTW as a reproducibility / negative-control baseline; use shared-path MDTW as the channel-boundary-preserving primary method."
+}
