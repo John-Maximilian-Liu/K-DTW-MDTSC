@@ -1,5 +1,11 @@
 # Method Formalization
 
+## Research question (paper framing)
+
+**When multi-sensor events vary in overall execution speed, but inter-sensor lead/lag carries class information, which temporal alignment preserves that information?**
+
+Controlled warp×delay experiments address this mechanism question. The UEA-6 arithmetic-vs-DBA table answers a separate engineering question: *after choosing shared-path DTW, what ARI cost (if any) comes from using cheap arithmetic-mean prototypes instead of DBA?*
+
 ## Input
 
 Each sample is a multivariate time series \(X \in \mathbb{R}^{T \times D}\), where \(T\) is the number of time steps and \(D\) is the number of channels. A dataset is a collection \(\{X^{(i)}\}_{i=1}^{N}\) with common \(T, D\) after preprocessing (UEA series are already fixed-length within a dataset). Channel weights are **uniform**: every channel enters the local cost with equal weight.
@@ -26,11 +32,17 @@ Optional Sakoe–Chiba window \(w\) restricts \(|t-s|\le w\). Primary / frozen m
 
 ### Independent-channel DTW
 
+Each channel is warped separately with the same squared local cost \(c_d(t,s)=(X_{t,d}-Y_{s,d})^2\), then distances are **summed** across channels (equal weights):
+
 \[
-d_{\mathrm{Ind}}(X,Y)=\sum_{d=1}^{D}\mathrm{DTW}(X_{:,d}, Y_{:,d}).
+d_{\mathrm{Ind}}(X,Y)=\sum_{d=1}^{D}\min_{\pi_d}\sum_{(t,s)\in\pi_d}(X_{t,d}-Y_{s,d})^2.
 \]
 
-Each channel has its own path; inter-channel temporal order need not be preserved.
+Cross-channel aggregation is therefore \(\sum_d\), not an average or max. Each \(\pi_d\) is independent, so lead/lag between channels need not be preserved.
+
+### Shared vs independent on real data (k-medoids protocol)
+
+To compare alignment mechanisms without centroid-update confounds, both formulations feed the **same** PAM-lite k-medoids procedure with identical initial medoid indices and stopping rule. Only the pairwise distance matrix changes (`experiments/07_uea6_shared_vs_independent_medoids.py`).
 
 ### Flattened DTW (negative control)
 
@@ -103,6 +115,7 @@ Assignment + update iterates until mean absolute centroid change \(\le 10^{-6}\)
 | `k_dtw_independent_dba` | Independent DTW | DBA | Alignment ablation |
 | `k_dtw_flattened_dba` | Flattened DTW | DBA | Negative control |
 | `dtw_kmedoids_shared` | Shared MDTW | Medoid | Elastic medoid baseline |
+| `dtw_kmedoids_independent` | Independent DTW (\(\sum_d\)) | Medoid | Same PAM as shared; alignment-only contrast |
 | `kshape_concat` | SBD (tslearn) | Shape extraction on concatenated channels | Original-report baseline |
 
 Aliases retained for older result files: `k_dtw_shared_arithmetic` ≡ `k_dtw_mdtsc`, `k_dtw_shared_dba` ≡ `shared_mdtw_dba`.

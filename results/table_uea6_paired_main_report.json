@@ -3,17 +3,44 @@
   "unique_difference": "prototype update only (arithmetic vs DBA)",
   "summary_csv": "/workspace/results/table_uea6_paired_main.csv",
   "per_dataset_delta_ari_kdtw_minus_dba": {
-    "BasicMotions": 0.01892189177374338,
-    "RacketSports": -0.08268951444386437,
-    "Epilepsy": -0.12548474767306528,
-    "UWaveGestureLibrary": 0.04860710096925299,
-    "NATOPS": 0.005540658386456482,
-    "FingerMovements": 0.0004441562201414624
+    "BasicMotions": 0.0189218917737433,
+    "RacketSports": -0.0826895144438643,
+    "Epilepsy": -0.1254847476730652,
+    "UWaveGestureLibrary": 0.0486071009692529,
+    "NATOPS": 0.0055406583864564,
+    "FingerMovements": 0.0004441562201414
   },
   "cross_dataset_mean_delta_ari": -0.02244340912788922,
   "cross_dataset_median_delta_ari": 0.002992407303298972,
-  "dataset_wins_kdtw": 4,
-  "dataset_ties": 0,
+  "dataset_wins_kdtw": 3,
+  "dataset_ties": 1,
   "dataset_losses_kdtw": 2,
-  "note": "Seeds measure init stability within a dataset; do not treat seed-runs as independent clustering tasks across datasets."
+  "note": "Prefer per-dataset \u0394ARI over win counts. Tie if |\u0394ARI| < 0.0005 (3-decimal display). Raw-sign counts ignore magnitude. Seeds measure init stability; dataset is the unit.",
+  "per_dataset_delta_ari_display_3dp": {
+    "BasicMotions": 0.019,
+    "RacketSports": -0.083,
+    "Epilepsy": -0.125,
+    "UWaveGestureLibrary": 0.049,
+    "NATOPS": 0.006,
+    "FingerMovements": 0.0
+  },
+  "win_tie_loss": {
+    "tie_eps": 0.0005,
+    "tie_rule": "|\u0394ARI| < 0.0005 counts as tie (matches 3-decimal display rounding).",
+    "wins": 3,
+    "ties": 1,
+    "losses": 2,
+    "per_dataset": {
+      "BasicMotions": "win",
+      "RacketSports": "loss",
+      "Epilepsy": "loss",
+      "UWaveGestureLibrary": "win",
+      "NATOPS": "win",
+      "FingerMovements": "tie"
+    },
+    "raw_sign_wins": 4,
+    "raw_sign_losses": 2,
+    "raw_sign_zeros": 0
+  },
+  "tie_rule": "|\u0394ARI| < 0.0005 counts as tie (matches 3-decimal display rounding)."
 }

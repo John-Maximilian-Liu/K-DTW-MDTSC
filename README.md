@@ -9,7 +9,9 @@ See [`docs/AUDIT.md`](docs/AUDIT.md).
 
 ## Research question
 
-Under what conditions does multivariate temporal alignment improve clustering, and when does excessive alignment destroy class-discriminative **inter-channel** timing?
+When multi-sensor events vary in overall execution speed, but inter-sensor lead/lag carries class information, which temporal alignment preserves that information?
+
+A separate engineering question (UEA-6): after choosing shared-path DTW, what ARI cost comes from arithmetic-mean prototypes vs DBA?
 
 ## What is implemented
 
@@ -32,8 +34,11 @@ python experiments/01_implementation_verification.py
 python experiments/02_interchannel_dependency.py
 python experiments/03_uea_fullres_subset.py --datasets BasicMotions --seeds 3
 python experiments/04_generate_tables.py
-python experiments/05_uea6_paired_main_table.py   # frozen 6-dataset paired table
-python experiments/06_warp_delay_factorial.py     # common warp × channel delay
+python experiments/05_uea6_paired_main_table.py   # frozen 6-dataset arith vs DBA
+python experiments/05b_fix_uea6_wtl.py         # win/tie/loss with explicit tie rule
+python experiments/06_warp_delay_factorial.py     # common warp × channel delay (named levels)
+python experiments/07_uea6_shared_vs_independent_medoids.py  # real-data alignment
+python experiments/08_warp_effect_curves.py       # warp curves + path figure (two tasks)
 ```
 
 Full-resolution six-dataset subset:
