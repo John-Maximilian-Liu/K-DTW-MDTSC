@@ -279,15 +279,29 @@ def pairwise_distance_matrix(
     formulation: Formulation | Literal["euclidean"] = "shared",
     window: int | None = None,
 ) -> np.ndarray:
-    """Pairwise distances. X shaped (N, T, D)."""
+    """Pairwise distances. X shaped (N, T, D).
+
+    When ``Y is None``, exploits symmetry (D[i,j]=D[j,i], diag=0).
+    """
     X = np.asarray(X, dtype=float)
-    Y = X if Y is None else np.asarray(Y, dtype=float)
     if formulation == "euclidean":
         from .euclidean import euclidean_mdtsc
 
         fn = euclidean_mdtsc
     else:
         fn = get_distance_fn(formulation, window=window)
+
+    if Y is None:
+        n = X.shape[0]
+        out = np.zeros((n, n), dtype=float)
+        for i in range(n):
+            for j in range(i + 1, n):
+                d = fn(X[i], X[j])
+                out[i, j] = d
+                out[j, i] = d
+        return out
+
+    Y = np.asarray(Y, dtype=float)
     n, m = X.shape[0], Y.shape[0]
     out = np.empty((n, m), dtype=float)
     for i in range(n):

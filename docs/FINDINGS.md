@@ -1,51 +1,68 @@
 # Experimental Findings
 
-## Positioning (from ablation)
+## Paper framing
 
-Under identical shared-path MDTW, **K-DTW-MDTSC** and **shared MDTW+DBA** differ **only** in the prototype-update step (pointwise arithmetic mean vs DBA). Assignment, local cost, window, channel weights, empty-cluster repair, and (in the main table) init indices are shared. See `docs/METHOD.md`.
+**Mechanism question:** when multi-sensor events vary in overall speed but inter-sensor lead/lag carries class information, which temporal alignment preserves that information?
 
-**Implication:** there is no separate assignment-rule novelty. Dataset-level mean \(\Delta\mathrm{ARI}\) of arithmetic vs DBA is near zero / slightly negative. The distinctive empirical contribution is the **alignment-mechanism study** (shared path vs independent vs Euclidean under controlled common warp × channel delay).
-
----
-
-## 1. Frozen UEA-6 paired main table (`uea6_main_table_v1`)
-
-Config: seeds `0..9`, shared init indices per seed, full DTW, uniform channel weights, max_iter=30, dba_inner_iter=5, timeout=900s.  
-Source: `results/table_uea6_paired_main.csv`, `results/runs/uea6_paired_main.jsonl`.
-
-| Dataset | ARI K-DTW-MDTSC | ±std | ARI MDTW+DBA | ±std | ΔARI (K−DBA) | t_K (s) | t_DBA (s) | DBA/K cost | timeout/err |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| BasicMotions | 0.528 | 0.111 | 0.509 | 0.174 | **+0.019** | 0.21 | 0.44 | 2.1× | 0/0 |
-| RacketSports | 0.466 | 0.015 | 0.548 | 0.106 | **−0.083** | 0.24 | 0.68 | 2.8× | 0/0 |
-| Epilepsy | 0.068 | 0.048 | 0.194 | 0.081 | **−0.125** | 7.55 | 8.99 | 1.2× | 0/0 |
-| UWaveGestureLibrary | 0.666 | 0.052 | 0.617 | 0.082 | **+0.049** | 17.4 | 76.1 | 4.4× | 0/0 |
-| NATOPS | 0.524 | 0.044 | 0.519 | 0.052 | **+0.006** | 1.03 | 2.33 | 2.3× | 0/0 |
-| FingerMovements | 0.005 | 0.002 | 0.004 | 0.002 | **+0.000** | 0.37 | 1.79 | 4.8× | 0/0 |
-
-Cross-dataset (dataset = unit): mean ΔARI = **−0.022**, median **+0.003**, wins/losses = **4/2**.  
-Seeds measure init stability only — not independent tasks.
-
-**Ablation takeaway:** replacing DBA with arithmetic mean does **not** yield a consistent ARI gain; DBA costs ~1.2–4.8× runtime. Report the update-step ΔARI table; do not claim a new objective beyond DTW+DBA.
+**Engineering question (UEA-6 arithmetic vs DBA):** after choosing shared-path DTW, what ARI cost comes from cheap arithmetic-mean prototypes vs DBA?
 
 ---
 
-## 2. Common warp × channel-delay factorial
+## 0. Win / tie / loss rule (arithmetic vs DBA table)
 
-Design: all channels share one random monotonic time warp; class label = which sensor leads. Warp levels none/weak/strong (σ = 0 / 0.35 / 1.50). Five independent replicates × 5 init seeds.  
-Source: `results/warp_delay_summary.csv`.
+Tie if \(|\Delta\mathrm{ARI}| < 0.0005\) (3-decimal display). FingerMovements raw \(\Delta=+0.000444\) → **tie** when displayed as `0.000`.
 
-| Warp | K-MDTSC (Euc) | K-DTW-MDTSC | MDTW+DBA | Independent DTW |
+| Dataset | ΔARI (raw) | 3-dp | Call |
+|---|---:|---:|---|
+| BasicMotions | +0.0189 | +0.019 | win |
+| RacketSports | −0.0827 | −0.083 | loss |
+| Epilepsy | −0.1255 | −0.125 | loss |
+| UWaveGestureLibrary | +0.0486 | +0.049 | win |
+| NATOPS | +0.0055 | +0.006 | win |
+| FingerMovements | +0.0004 | 0.000 | **tie** |
+
+**3 wins / 1 tie / 2 losses.** Cross-dataset mean ΔARI = **−0.0223**. Prefer listing per-dataset deltas over win counts.
+
+---
+
+## 1. UEA-6 shared vs independent (k-medoids) — real-data alignment
+
+Same PAM-lite k-medoids, same init medoids, same stop rule; only distance changes.  
+Independent aggregation: \(d_{\mathrm{Ind}}=\sum_d\mathrm{DTW}^2(X_{:,d},Y_{:,d})\).  
+Source: `results/table_uea6_shared_vs_indep_medoids.csv`.
+
+| Dataset | ARI shared | ARI indep | ΔARI (sh−ind) | precompute sh/ind (s) |
 |---|---:|---:|---:|---:|
-| none | 1.00 | 1.00 | 1.00 | ≈0 |
-| weak | 1.00 | 1.00 | 1.00 | ≈0 |
-| **strong** | **0.15** | **0.61** | **0.66** | ≈0 |
+| BasicMotions | 0.542 | 0.373 | **+0.169** | 0.27 / 0.42 |
+| RacketSports | 0.345 | 0.309 | **+0.037** | 0.27 / 0.60 |
+| Epilepsy | 0.168 | 0.455 | **−0.287** | 6.8 / 12.3 |
+| UWaveGestureLibrary | 0.608 | 0.459 | **+0.149** | 40.1 / 76.6 |
+| NATOPS | 0.492 | 0.391 | **+0.101** | 1.7 / 8.0 |
+| FingerMovements | 0.000 | −0.001 | **+0.001** | 2.5 / 12.3 |
 
-- Independent-channel DTW **destroys** class-discriminative lead/lag at every warp level.
-- Strong common warp **breaks Euclidean** (fixed time coordinates).
-- Shared-path MDTW **preserves** lead/lag under strong warp; DBA slightly ahead of arithmetic on mean ARI, at higher cost.
+Cross-dataset mean ΔARI ≈ **+0.028**, median **+0.069** (5 wins / 1 loss under the 0.0005 tie rule; FingerMovements is a near-zero “win”).  
+**Disclose Epilepsy:** independent path is substantially better there — shared path is not uniformly superior on real data.
 
 ---
 
-## 3. Earlier verification (unchanged)
+## 2. Warp-effect curves (replicate = unit)
 
-Flattened DTW crosses channel boundaries (11 mismatch cells on the trap). See `results/cross_channel_path_audit.json`.
+### Task A — lead channel defines class
+
+| σ | Euclidean | Shared+arith | Shared+DBA | Independent |
+|---:|---:|---:|---:|---:|
+| 0.00–0.50 | ~1.00 | ~1.00 | ~1.00 | ~0 |
+| 1.00 | lower | high | high | ~0 |
+| 1.50 | ~0.15–0.3 | ~0.61–0.72 | ~0.66–0.72 | ~0 |
+
+Shared-path methods **mitigate** Euclidean collapse under strong common warp; independent paths **erase** lead/lag at every σ. See `results/figures/warp_effect_curves.png` and alignment-path figure.
+
+### Task B — lead random; amplitude defines class
+
+Independent DTW reaches **ARI ≈ 1.0** at low/moderate σ (lead is nuisance to remove). Shared-path methods are competitive but not always best. This separates “independent is always bad” from “independent removes the feature that defines the class.”
+
+---
+
+## 3. Arithmetic vs DBA (engineering table; unchanged numbers)
+
+Mean ΔARI ≈ −0.022; DBA costs ~1.2–4.8× runtime. Dataset-dependent (UWave +0.049, Epilepsy −0.125). Compares **centroid update only**, not shared vs independent.

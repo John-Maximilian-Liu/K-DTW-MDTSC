@@ -1,0 +1,35 @@
+{
+  "experiment": "uea6_shared_vs_indep_medoids",
+  "question": "On real UEA-6 data, with identical k-medoids machinery, does shared-path MDTW retain more class agreement than independent-channel DTW?",
+  "indep_aggregation": "sum_d DTW_squared(X[:,d], Y[:,d])",
+  "summary_csv": "/workspace/results/table_uea6_shared_vs_indep_medoids.csv",
+  "per_dataset_delta_ari_shared_minus_indep": {
+    "BasicMotions": 0.16905153940410125,
+    "RacketSports": 0.0366552692089683,
+    "Epilepsy": -0.2872979312547024,
+    "UWaveGestureLibrary": 0.14903753092353286,
+    "NATOPS": 0.10113238423578844,
+    "FingerMovements": 0.000946200848208269
+  },
+  "cross_dataset_mean_delta_ari": 0.02825416556098279,
+  "cross_dataset_median_delta_ari": 0.06889382672237837,
+  "win_tie_loss": {
+    "tie_eps": 0.0005,
+    "tie_rule": "|\u0394ARI| < 0.0005 counts as tie (matches 3-decimal display rounding).",
+    "wins": 5,
+    "ties": 0,
+    "losses": 1,
+    "per_dataset": {
+      "BasicMotions": "win",
+      "RacketSports": "win",
+      "Epilepsy": "loss",
+      "UWaveGestureLibrary": "win",
+      "NATOPS": "win",
+      "FingerMovements": "win"
+    },
+    "raw_sign_wins": 5,
+    "raw_sign_losses": 1,
+    "raw_sign_zeros": 0
+  },
+  "note": "Dataset is the statistical unit; seeds measure init stability."
+}

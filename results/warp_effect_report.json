@@ -1,0 +1,31 @@
+{
+  "experiment": "warp_effect_curves",
+  "warp_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5
+  ],
+  "n_replicates": 8,
+  "seeds_per_replicate": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tasks": [
+    "lead_defines_class",
+    "lead_nuisance"
+  ],
+  "unit": "independently generated dataset (replicate)",
+  "summary_csv": "/workspace/results/warp_effect_summary.csv",
+  "deltas_csv": "/workspace/results/warp_effect_deltas.csv",
+  "figures": [
+    "/workspace/results/figures/warp_effect_curves.png",
+    "/workspace/results/figures/warp_effect_delta_vs_euclidean.png"
+  ]
+}
