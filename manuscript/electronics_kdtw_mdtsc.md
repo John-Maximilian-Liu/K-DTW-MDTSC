@@ -91,7 +91,10 @@ Numbers below are recomputed from saved partitions (`experiments/10_analyze_uea3
 
 ### 6.4 Prototype ablation and Euclidean reference
 
-- Secondary methods (Euclidean, shared+arith, shared+DBA) are executed on the same H5 tensors; quality–runtime figure from analysis script. Original-resolution arith−DBA table remains separate (`results/table_uea6_paired_main.csv`; mean ≈ −0.022, WTL 3/1/2).
+- Common-input secondary coverage: **30/30** for Euclidean, shared+arith, and shared+DBA (no timeouts).
+- Arithmetic − DBA mean ΔARI: **−0.0049** (CI [−0.0208, 0.0097]; denominator 30/30); WTL 16/3/11.
+- Quality–runtime figure: `results/uea30_common/figures/fig_quality_runtime_uea30.pdf`.
+- Original-resolution arith−DBA table remains separate (`results/table_uea6_paired_main.csv`; mean ≈ −0.022, WTL 3/1/2).
 
 ### 6.5 Synthetic tasks
 

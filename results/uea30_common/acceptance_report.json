@@ -27,16 +27,13 @@
       "ok": true,
       "counts": {
         "flattened_euclidean_kmeans": {
-          "missing": 130,
-          "ok": 170
+          "ok": 300
         },
         "k_dtw_mdtsc": {
-          "missing": 130,
-          "ok": 170
+          "ok": 300
         },
         "shared_mdtw_dba": {
-          "missing": 134,
-          "ok": 166
+          "ok": 300
         }
       }
     },
@@ -61,7 +58,7 @@
       "x_sha": "9063d55ab37d37201199a194da7e68a408c356417e03789895efd2f41dcad803"
     }
   ],
-  "n_deduped_records": 1406,
+  "n_deduped_records": 1800,
   "partition": {
     "uea30": [
       "ArticularyWordRecognition",
