@@ -1,0 +1,28 @@
+{
+  "version": "synthetic_warp_v2",
+  "n_replicates": 30,
+  "warp_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5
+  ],
+  "gen_seed_base": 1000,
+  "opt_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods": [
+    "dtw_kmedoids_shared",
+    "dtw_kmedoids_independent",
+    "k_dtw_mdtsc",
+    "k_dtw_independent_dba"
+  ],
+  "note": "Historical experiment 08 outputs preserved separately under results/"
+}

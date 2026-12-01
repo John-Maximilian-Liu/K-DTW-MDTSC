@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'>
+<title>Shared vs Independent MDTW Clustering (Electronics draft)</title>
+<style>body{font-family:Georgia,serif;max-width:820px;margin:2rem auto;
+line-height:1.5;padding:0 1rem;color:#222}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif}
+code,pre{font-family:Menlo,Consolas,monospace;font-size:0.9em}
+pre{background:#f6f6f6;padding:0.75rem;overflow:auto}</style></head><body>
+<h1>Shared versus Independent Multivariate DTW Alignment for Multi-Sensor Clustering</h1>
+<br/>
+<p><strong>Status:</strong> Draft for *Electronics* (MDPI). Not submitted.  </p>
+<p><strong>Protocol:</strong> `uea30_electronics_v1` (frozen before scoring the additional-24 datasets).  </p>
+<p><strong>Declarations requiring authors:</strong> funding, institutional review, authorship contributions, conflicts of interest, data-availability wording beyond checksums.</p>
+<br/>
+<h2>Abstract</h2>
+<br/>
+<p>Multi-sensor time series often vary in overall execution speed while inter-sensor lead/lag remains informative for class membership. We ask, under a matched medoid solver, how much a <strong>shared</strong> multivariate dynamic time warping (DTW) path changes clustering agreement relative to <strong>independently</strong> warped channels. The primary estimand is the equal-dataset-weighted mean of dataset-level ARI(shared) − ARI(independent) on the <strong>additional 24</strong> UEA multivariate datasets in the author-released MUFASA downsampled clustering archive, with identical inputs for every method. We report the six exploratory datasets and all thirty descriptively as separate groups, keep the historical original-resolution UEA-6 tables separate, and compare both medoid methods to official MUFASA as a secondary contrast. A further engineering question concerns arithmetic-mean versus DTW barycenter (DBA) prototypes after fixing shared-path assignment. Synthetic Task A/B experiments isolate when lead/lag is class-defining versus a nuisance. On the additional-24 datasets the mean ΔARI(shared−independent) is <strong>+0.0175</strong> (bootstrap 95% CI [0.0003, 0.0352]; denominator 24/24; wins/ties/losses 12/5/7). Official MUFASA tends to exceed both medoid methods where coverage is complete. Synthetic Task A (lead defines class) favors shared alignment; Task B (amplitude class, delay nuisance) does not.</p>
+<br/>
+<p><strong>Keywords:</strong> multivariate time series; dynamic time warping; clustering; multi-sensor alignment; MUFASA; UEA archive</p>
+<br/>
+<h2>1. Introduction</h2>
+<br/>
+<p>Wearable and industrial sensing yield multivariate series in which channels are physically coupled. Global tempo changes (stretch) are common, yet relative timing across sensors can encode the event class. Alignment choices therefore matter for unsupervised grouping when \(K\) is known from an external reference labeling used only for evaluation.</p>
+<br/>
+<p>This paper separates two questions:</p>
+<br/>
+<p>1. <strong>Alignment constraint:</strong> under the same PAM-lite k-medoids procedure and matched initial medoids, does a single shared warping path retain more external agreement than summing per-channel DTW costs?</p>
+<p>2. <strong>Prototype update (engineering):</strong> after choosing shared-path DTW assignment, what quality and runtime change arises from arithmetic-mean prototypes versus DBA?</p>
+<br/>
+<p>We position the work as <strong>evidence about alignment constraints and prototype trade-offs</strong>, not as a claim of universal superiority. Negative or near-zero primary effects remain scientifically informative.</p>
+<br/>
+<p><strong>Primary measurement (additional-24, common-input):</strong> equal-dataset-weighted mean ΔARI(shared−independent) = <strong>0.0175</strong> with bootstrap 95% CI <strong>[0.0003, 0.0352]</strong> (denominator 24/24; WTL 12/5/7 at \(|\Delta|&lt;0.0005\)).</p>
+<br/>
+<h2>2. Related Work</h2>
+<br/>
+<p>Dependent (shared-path) and independent multivariate DTW appear throughout classification and clustering literature; we verify sources in the compiled reference list rather than asserting novelty of the distance definitions themselves. K-MDTSC Euclidean clustering provides a lock-step baseline. DBA supplies an alignment-aware barycenter. MUFASA (Li &amp; Paparrizos, SIGMOD 2026; DOI 10.1145/3802090) releases a multivariate clustering evaluation protocol and archive that we adopt as the common-input benchmark and official comparator implementation (pinned commit in `third_party/MUFASA_PIN.txt`).</p>
+<br/>
+<h2>3. Methods</h2>
+<br/>
+<h3>3.1 Distances</h3>
+<br/>
+<p>For \(X,Y\in\mathbb{R}^{T\times D}\) with uniform channel weights and squared local costs:</p>
+<br/>
+<li>- **Shared-path MDTW:** \(d_{\mathrm{sh}}(X,Y)=\min_{\pi}\sum_{(t,s)\in\pi}\|X_t-Y_s\|_2^2\).</li>
+<li>- **Independent-channel DTW:** \(d_{\mathrm{ind}}(X,Y)=\sum_{d=1}^{D}\min_{\pi_d}\sum_{(t,s)\in\pi_d}(X_{t,d}-Y_{s,d})^2\).</li>
+<br/>
+<p>Full DTW (no Sakoe–Chiba window) is used. Accumulated <strong>squared</strong> costs are passed to the medoid solver <strong>without</strong> an outer square root (protocol: `outer_sqrt_to_medoid_solver: false`). Under matching unrooted conventions, \(d_{\mathrm{ind}}\le d_{\mathrm{sh}}\). Flattened DTW is retained only as a negative control and is <strong>not</strong> in the primary comparison; flattening for Euclidean K-means does not authorize flattened DTW as a primary method.</p>
+<br/>
+<h3>3.2 Algorithms</h3>
+<br/>
+<li>- **Primary pair:** PAM-lite k-medoids on precomputed symmetric distance matrices; matched `init_indices` across formulations; `max_iter=30`; seeds \(0\ldots9\).</li>
+<li>- **MUFASA:** official `Clustering/MUFASA` at the pinned commit; `np.random.seed(seed)` before each call; native initialization; randomness disclosed.</li>
+<li>- **Secondary:** shared MDTW + arithmetic mean (K-DTW-MDTSC); shared MDTW + DBA; flattened Euclidean K-means (axes = channel-time concatenation).</li>
+<br/>
+<p>Exact symmetric matrices are computed once per dataset/metric, checkpointed atomically, and reused across seeds. Shared cache cost is attributed as precompute time plus amortized share across seeds.</p>
+<br/>
+<h3>3.3 Metrics and inference</h3>
+<br/>
+<p>ARI is primary; AMI and runtime are secondary. Dataset-level means average ARI over the ten seeds. The primary inclusion rule requires both medoid methods to complete all ten seeds. Dataset-level paired bootstrap (10,000 resamples, seed 20261130) summarizes the mean ΔARI; ties use \(|\Delta|&lt;0.0005\). Initialization spread is descriptive only.</p>
+<br/>
+<h2>4. Data Provenance</h2>
+<br/>
+<p>See `docs/DATA_PROVENANCE_UEA30.md`. The common-input track uses the author-released downsampled clustering H5 archive (already z-normalized; train/test merged). The exploratory original-resolution UEA-6 track remains a separate table. Checksums and fetch scripts are provided; archives are not redistributed here.</p>
+<br/>
+<p><strong>Exploratory six (canonical):</strong> BasicMotions, RacketSports, Epilepsy, UWaveGestureLibrary, NATOPS, FingerMovements.  </p>
+<p><strong>Additional 24:</strong> the complementary UEA-30 names.</p>
+<br/>
+<h2>5. Experiments</h2>
+<br/>
+<p>1. Semantic verification and channel-boundary trap regressions (`tests/`).</p>
+<p>2. Synthetic Task A (lead defines class) and Task B (lead nuisance, amplitude class) on a frozen warp grid with 30 generated datasets per condition (`experiments/08b_warp_effect_curves_v2.py`); optimization seeds distinct from generation seeds.</p>
+<p>3. UEA-30 common-input benchmark (`experiments/09_uea30_common_input_benchmark.py`).</p>
+<p>4. Historical original-resolution UEA-6 arith↔DBA and shared↔indep medoid tables (preserved).</p>
+<br/>
+<h2>6. Results</h2>
+<br/>
+<p>Numbers below are recomputed from saved partitions (`experiments/10_analyze_uea30_common.py`). Label-ARI spot checks: 5/5 matched.</p>
+<br/>
+<h3>6.1 Primary estimand (additional-24)</h3>
+<br/>
+<li>- **Denominator:** 24/24 (both medoid methods completed all 10 seeds on every additional dataset).</li>
+<li>- **Mean ΔARI (shared − independent):** 0.017543</li>
+<li>- **Bootstrap 95% CI** (10,000 resamples, seed 20261130): [0.000279, 0.035211]</li>
+<li>- **Median / range:** 0.006053 / [−0.088017, 0.110091]</li>
+<li>- **Wins / ties / losses** (\(|\Delta|&lt;0.0005\)): 12 / 5 / 7</li>
+<br/>
+<h3>6.2 Exploratory-6 and all-30 (descriptive)</h3>
+<br/>
+<li>- Common-input exploratory-6 mean ΔARI: 0.028535 (CI [−0.109686, 0.129754]); WTL 4/0/2.</li>
+<li>- **Epilepsy** remains a large negative ΔARI (−0.287) on both original-resolution and common-input versions.</li>
+<li>- **FingerMovements** is near zero but flips sign on the common-input archive (−0.0019 vs +0.0009 original-res); see `table_exploratory_version_comparison.csv`.</li>
+<li>- All-30 mean ΔARI: 0.019742 (CI [−0.010487, 0.046345]); WTL 16/5/9.</li>
+<br/>
+<h3>6.3 MUFASA contrasts</h3>
+<br/>
+<li>- Paired coverage: **30/30** for both MUFASA−shared and MUFASA−independent (official adapter; all seeds OK).</li>
+<li>- Mean MUFASA − shared ΔARI: **0.0232** (CI [−0.0061, 0.0526]); WTL 21/2/7.</li>
+<li>- Mean MUFASA − independent ΔARI: **0.0430** (CI [0.0079, 0.0794]); WTL 19/1/10.</li>
+<br/>
+<h3>6.4 Prototype ablation and Euclidean reference</h3>
+<br/>
+<li>- Secondary methods (Euclidean, shared+arith, shared+DBA) are executed on the same H5 tensors; quality–runtime figure from analysis script. Original-resolution arith−DBA table remains separate (`results/table_uea6_paired_main.csv`; mean ≈ −0.022, WTL 3/1/2).</li>
+<br/>
+<h3>6.5 Synthetic tasks</h3>
+<br/>
+<li>- Task A (lead defines class): mean ΔARI(shared−indep medoids) stays large and positive across the warp grid (≈0.76–0.98 over 30 generated datasets).</li>
+<li>- Task B (amplitude class): mean ΔARI near zero to negative (shared does not help when delay is nuisance).</li>
+<li>- Figures: `results/synthetic_v2/figures/fig_warp_effect_v2.pdf`; path example under fixed rule in `alignment_path_example_v2.json`.</li>
+<br/>
+<h2>7. Discussion</h2>
+<br/>
+<p>Interpret intervals as variation across benchmark datasets under resampling. Do not attribute a single observational dataset’s ARI to a mechanism without design evidence; synthetic tasks supply that mechanism. Hardware-dependent runtime claims are limited to comparable local runs. Near-zero or negative mean ΔARI on the additional-24 is an admissible scientific outcome.</p>
+<br/>
+<h2>8. Limitations</h2>
+<br/>
+<p>Known-\(K\) assumption; archive labels as external reference only; transductive merge; resolution changes between original-res exploratory tables and the common-input archive; dataset heterogeneity; computational coverage gaps marked explicitly; MUFASA randomness tied to NumPy seeding of upstream `randint`/`choice`.</p>
+<br/>
+<h2>9. Conclusions</h2>
+<br/>
+<p>We report matched-solver evidence on shared versus independent multivariate DTW for multi-sensor clustering under a frozen Electronics protocol, with official MUFASA as an external comparator and a secondary prototype-update ablation.</p>
+<br/>
+<h2>References</h2>
+<br/>
+<p>1. Cagliero et al., K-MDTSC, *Electronics*, 2021.</p>
+<p>2. Petitjean et al., DBA.</p>
+<p>3. Bagnall et al., UEA multivariate archive.</p>
+<p>4. Li &amp; Paparrizos, MUFASA, *Proc. ACM Manag. Data* (SIGMOD), 2026. DOI: 10.1145/3802090.</p>
+<p>5. Additional verified references to be completed in the compiled PDF bibliography.</p>
+<br/>
+<h2>Supplementary Note</h2>
+<br/>
+<p>Tables S1–S4 and figure sources: `results/uea30_common/`, `results/synthetic_v2/`, historical `results/table_uea6_*`. Reproduction commands: `manuscript/REPRODUCIBILITY.md`.</p>
+</body></html>

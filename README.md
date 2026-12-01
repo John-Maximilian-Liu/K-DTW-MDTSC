@@ -39,7 +39,17 @@ python experiments/05b_fix_uea6_wtl.py         # win/tie/loss with explicit tie 
 python experiments/06_warp_delay_factorial.py     # common warp × channel delay (named levels)
 python experiments/07_uea6_shared_vs_independent_medoids.py  # real-data alignment
 python experiments/08_warp_effect_curves.py       # warp curves + path figure (two tasks)
+python experiments/08b_warp_effect_curves_v2.py --n-replicates 30  # ≥30 generated datasets
+python experiments/09_uea30_common_input_benchmark.py --smoke
+python experiments/09_uea30_common_input_benchmark.py --primary-only --cheap-first --seeds 10
+python experiments/09_uea30_common_input_benchmark.py --mufasa-only --cheap-first --seeds 10
+python experiments/09_uea30_common_input_benchmark.py --secondary-only --cheap-first --seeds 10
+python experiments/10_analyze_uea30_common.py
+python experiments/11_acceptance_check.py
 ```
+
+Electronics UEA-30 common-input protocol: `protocols/uea30_electronics_v1.yaml`  
+Manuscript: `manuscript/electronics_kdtw_mdtsc.md` · Repro: `manuscript/REPRODUCIBILITY.md`
 
 Full-resolution six-dataset subset:
 
@@ -55,6 +65,13 @@ experiments/         # runnable experiment scripts
 docs/                # audit, method, protocol
 results/             # JSONL runs, CSV tables, figures (generated)
 tests/
+```
+
+## Data fetch (not redistributed)
+
+```bash
+bash scripts/fetch_mufasa_code.sh      # pin in third_party/MUFASA_PIN.txt
+bash scripts/fetch_mufasa_archive.sh   # checksum-verified clustering H5 zip
 ```
 
 ## Citation notes

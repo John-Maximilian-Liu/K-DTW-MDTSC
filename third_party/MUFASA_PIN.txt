@@ -1,0 +1,8 @@
+repo: https://github.com/thedatumorg/MUFASA
+commit: 9c05d415efee81fca1a87c1e91623db613ea2ecc
+cloned_path: third_party/MUFASA
+clustering_entry: Clustering/Running_baselines_iter.py
+algorithm: MUFASA
+requirements: requirements_MTS_traditional.txt
+paper_doi: 10.1145/3802090
+note: Adapter seeds np.random before each call; upstream uses unseeded randint/choice otherwise.

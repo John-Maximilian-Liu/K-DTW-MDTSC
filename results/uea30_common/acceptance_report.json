@@ -1,0 +1,130 @@
+{
+  "overall_primary_acceptance": true,
+  "checks": [
+    {
+      "id": "manifest_partition_6_24",
+      "ok": true
+    },
+    {
+      "id": "primary_medoids_full_coverage",
+      "ok": true,
+      "missing": [],
+      "n_missing": 0
+    },
+    {
+      "id": "shared_indep_same_observations",
+      "ok": true,
+      "issues": []
+    },
+    {
+      "id": "mufasa_pinned_official",
+      "ok": true,
+      "n_missing": 0,
+      "missing": []
+    },
+    {
+      "id": "secondary_disposition",
+      "ok": true,
+      "counts": {
+        "flattened_euclidean_kmeans": {
+          "ok": 300
+        },
+        "k_dtw_mdtsc": {
+          "ok": 300
+        },
+        "shared_mdtw_dba": {
+          "ok": 300
+        }
+      }
+    },
+    {
+      "id": "dataset_version_labels",
+      "ok": true,
+      "versions": [
+        "mufasa_downsampled_clustering_V2"
+      ],
+      "original_res_tables_separate": true
+    },
+    {
+      "id": "protocol_freeze_present",
+      "ok": true,
+      "text": "protocol_id: uea30_electronics_v1\nyaml_sha256: 7f3cef2529dc159bdee36e8f4bff3588bf8dd14b96c63ef3c381d75a04a2a913\nfrozen_utc: 2026-11-30T07:40:59Z\ncode_snapshot_commit: f750c9af74bd656ac5c9acd3e6c68dc0607bc15d\nmufasa_upstream_commit: 9c05d415efee81fca1a87c1e91623db613ea2ecc\nnote: Frozen BEFORE scoring"
+    },
+    {
+      "id": "spotcheck_basicmotions_ari",
+      "ok": true,
+      "saved": 0.6489244318469404,
+      "recomputed": 0.6489244318469404,
+      "x_sha": "9063d55ab37d37201199a194da7e68a408c356417e03789895efd2f41dcad803"
+    }
+  ],
+  "n_deduped_records": 1800,
+  "partition": {
+    "uea30": [
+      "ArticularyWordRecognition",
+      "AtrialFibrillation",
+      "BasicMotions",
+      "CharacterTrajectories",
+      "Cricket",
+      "DuckDuckGeese",
+      "Epilepsy",
+      "EthanolConcentration",
+      "ERing",
+      "FingerMovements",
+      "HandMovementDirection",
+      "Handwriting",
+      "Heartbeat",
+      "JapaneseVowels",
+      "Libras",
+      "LSST",
+      "MotorImagery",
+      "NATOPS",
+      "PenDigits",
+      "PEMS-SF",
+      "PhonemeSpectra",
+      "RacketSports",
+      "SelfRegulationSCP1",
+      "SelfRegulationSCP2",
+      "SpokenArabicDigits",
+      "StandWalkJump",
+      "UWaveGestureLibrary",
+      "EigenWorms",
+      "FaceDetection",
+      "InsectWingbeat"
+    ],
+    "exploratory": [
+      "BasicMotions",
+      "RacketSports",
+      "Epilepsy",
+      "UWaveGestureLibrary",
+      "NATOPS",
+      "FingerMovements"
+    ],
+    "additional24": [
+      "ArticularyWordRecognition",
+      "AtrialFibrillation",
+      "CharacterTrajectories",
+      "Cricket",
+      "DuckDuckGeese",
+      "EthanolConcentration",
+      "ERing",
+      "HandMovementDirection",
+      "Handwriting",
+      "Heartbeat",
+      "JapaneseVowels",
+      "Libras",
+      "LSST",
+      "MotorImagery",
+      "PenDigits",
+      "PEMS-SF",
+      "PhonemeSpectra",
+      "SelfRegulationSCP1",
+      "SelfRegulationSCP2",
+      "SpokenArabicDigits",
+      "StandWalkJump",
+      "EigenWorms",
+      "FaceDetection",
+      "InsectWingbeat"
+    ]
+  }
+}
