@@ -31,6 +31,15 @@ Manifest cells: **1800/1800** with final disposition `ok`. Acceptance: **pass**.
 - MUFASA − shared: mean **+0.0232**, CI [−0.0061, 0.0526], WTL 21/2/7
 - MUFASA − independent: mean **+0.0430**, CI [0.0079, 0.0794], WTL 19/1/10
 
+## Numerical identity (verified, unrounded)
+
+On the same 30 datasets and weights:
+`mean(MUFASA−indep) − mean(MUFASA−shared) = mean(shared−indep) = 0.0197415014008882`
+(display check \(0.0430-0.0232=+0.0198\)).  
+Also `(24·0.017543 + 6·0.028535)/30 = 0.019742`, so common-input UEA-6 mean ≈ **+0.029** at three decimals.  
+Artifact: `results/uea30_common/numerical_identity_verification.json`.  
+Labeled UEA-6 comparison: `table_common_input_uea6_vs_original_resolution_uea6.csv`.
+
 ## Secondary arithmetic − DBA (30/30)
 
 - Mean ΔARI: **−0.0049**, CI [−0.0208, 0.0097], WTL 16/3/11

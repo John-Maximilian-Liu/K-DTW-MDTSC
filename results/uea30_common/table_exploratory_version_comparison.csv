@@ -1,7 +1,7 @@
-dataset,delta_ari_original_res,delta_ari_common_input,note
-BasicMotions,0.169052,0.169052,identical_mean_ARI_on_both_versions
-RacketSports,0.036655,0.036655,identical_mean_ARI_on_both_versions
-Epilepsy,-0.287298,-0.287298,identical_mean_ARI_reversal_preserved
-UWaveGestureLibrary,0.149038,0.149038,identical_mean_ARI_on_both_versions
-NATOPS,0.101132,0.105690,common_input_differs
-FingerMovements,0.000946,-0.001928,common_input_sign_flip_near_zero
+dataset,original_resolution_UEA6,common_input_UEA6
+BasicMotions,0.1690515394041012,0.1690515394041013
+RacketSports,0.0366552692089683,0.0366552692089682
+Epilepsy,-0.2872979312547024,-0.2872979312547024
+UWaveGestureLibrary,0.1490375309235328,0.1490375309235329
+NATOPS,0.1011323842357884,0.1056904110758419
+FingerMovements,0.0009462008482082,-0.0019277029727114

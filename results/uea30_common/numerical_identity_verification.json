@@ -1,0 +1,29 @@
+{
+  "identity_mufasa_diffs_minus_equals_shared_minus_indep": {
+    "mean_mufasa_minus_shared": 0.023219401751263694,
+    "mean_mufasa_minus_independent": 0.042960903152151925,
+    "implied_shared_minus_indep": 0.01974150140088823,
+    "direct_shared_minus_indep_all30": 0.019741501400888223,
+    "absolute_difference": 6.938893903907228e-18,
+    "max_abs_per_dataset_gap": 1.734723475976807e-18,
+    "holds_to_machine_precision": true,
+    "rounded_display_check": {
+      "0.0430_minus_0.0232": 0.019799999999999998,
+      "unrounded_implied": 0.01974150140088823,
+      "note": "Display rounding 0.0430-0.0232=+0.0198; unrounded mean is +0.0197415..."
+    }
+  },
+  "partition_weighted_mean": {
+    "additional_24_mean_delta_ari": 0.017543163568400615,
+    "common_input_uea6_mean_delta_ari": 0.02853485273083842,
+    "all30_mean_delta_ari": 0.019741501400888223,
+    "reconstructed_all30_from_24_and_6": 0.019741501400888175,
+    "back_out_common_input_uea6_from_30_and_24": 0.028534852730838667,
+    "holds": true
+  },
+  "n_datasets": {
+    "all30": 30,
+    "additional24": 24,
+    "common_input_uea6": 6
+  }
+}

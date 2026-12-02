@@ -57,7 +57,10 @@ python3 experiments/08b_warp_effect_curves_v2.py --n-replicates 30
 # Analyze + figures
 python3 experiments/10_analyze_uea30_common.py
 
-# Historical original-resolution UEA-6 (separate tables)
+# Numerical identity check (MUFASA contrasts ↔ all-30 ΔARI; 24/6 partition weights)
+python3 experiments/12_verify_delta_identity.py
+
+# Historical original-resolution UEA-6 (separate tables; do not mix with common-input UEA-6)
 python3 experiments/07_uea6_shared_vs_independent_medoids.py  # already frozen results in results/
 python3 experiments/05_uea6_paired_main_table.py
 ```
